@@ -1,0 +1,255 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-obsidian: #05070a;
+    --bg-surface: #0a0f14;
+    --bg-card: #0d131a;
+    --border-subtle: rgba(148, 163, 184, 0.14);
+    --emerald-primary: #10b981;
+    --emerald-glow: #00ff9d;
+  }
+
+  html {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background-color: #05070a;
+    color: #e2e8f0;
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+  }
+
+  code, pre, .font-mono {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    overflow-wrap: anywhere;
+  }
+}
+
+/* Subtle cybersecurity grid & ambient glow utilities */
+.bg-cyber-grid {
+  background-image:
+    linear-gradient(to right, rgba(16, 185, 129, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(16, 185, 129, 0.045) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+.bg-radial-emerald {
+  background: radial-gradient(60% 50% at 50% 0%, rgba(16, 185, 129, 0.13) 0%, rgba(5, 7, 10, 0) 75%);
+}
+
+.glass-panel {
+  background: linear-gradient(180deg, rgba(15, 23, 32, 0.84) 0%, rgba(9, 13, 19, 0.92) 100%);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(148, 163, 184, 0.14);
+}
+
+.glass-panel-hover {
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.glass-panel-hover:hover {
+  transform: translateY(-3px);
+  border-color: rgba(16, 185, 129, 0.4);
+  box-shadow: 0 18px 42px -18px rgba(16, 185, 129, 0.25);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #05070a;
+}
+::-webkit-scrollbar-thumb {
+  background: #1e293b;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #10b981;
+}
+
+@keyframes pulse-slow {
+  0%, 100% { opacity: 0.45; }
+  50% { opacity: 0.95; }
+}
+
+@keyframes scan-beam {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(450%); }
+}
+
+@keyframes radar-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes float-drift {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -8px, 0); }
+}
+
+@keyframes float-drift-slow {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(6px, -6px, 0); }
+}
+
+.animate-pulse-slow {
+  animation: pulse-slow 3.5s ease-in-out infinite;
+}
+
+.animate-scan-beam {
+  animation: scan-beam 5.5s linear infinite;
+}
+
+.animate-radar-spin {
+  animation: radar-spin 11s linear infinite;
+}
+
+.animate-float-drift {
+  animation: float-drift 6s ease-in-out infinite;
+}
+
+.animate-float-drift-slow {
+  animation: float-drift-slow 8s ease-in-out infinite;
+}
+
+/* ==========================================================================
+   MULTI-DEVICE & ALL-ASPECT-RATIO RESPONSIVE MEDIA QUERIES
+   ========================================================================== */
+
+/* 1. Ultra-compact smartphones (<= 359px, e.g. Galaxy Fold cover / small phones) */
+@media (max-width: 359px) {
+  html {
+    font-size: 14px;
+  }
+  .metrics-grid {
+    grid-template-columns: 1fr !important;
+  }
+  .glass-panel {
+    padding: 0.9rem;
+    border-radius: 0.9rem;
+  }
+}
+
+/* 2. Standard Mobile Phones (360px - 479px, 9:16 / 19.5:9 / 20:9 portrait) */
+@media (min-width: 360px) and (max-width: 479px) {
+  html {
+    font-size: 15px;
+  }
+  .bg-cyber-grid {
+    background-size: 32px 32px;
+  }
+}
+
+/* 3. Large Phones & Phablets (480px - 767px) */
+@media (min-width: 480px) and (max-width: 767px) {
+  html {
+    font-size: 15.5px;
+  }
+}
+
+/* 4. Tablets Portrait & Foldables Unfolded (768px - 1024px, e.g. 4:3, 3:4, 16:10) */
+@media (min-width: 768px) and (max-width: 1024px) {
+  html {
+    font-size: 15.5px;
+  }
+  .responsive-section-pad {
+    padding-top: 3.5rem;
+    padding-bottom: 3.5rem;
+  }
+}
+
+/* 5. Short Landscape Viewports (phones/tablets in landscape, e.g. 16:9 / 20:9 rotated) */
+@media (orientation: landscape) and (max-height: 540px) {
+  .hero-section-shell {
+    padding-top: 2rem !important;
+    padding-bottom: 2rem !important;
+  }
+  .terminal-scroll-box {
+    height: 13rem !important;
+  }
+  .modal-dialog-shell {
+    max-height: 94dvh !important;
+  }
+}
+
+/* 6. Square / Tall Portrait Ratios (e.g. Foldables / 4:3 / 3:4 portrait tablets) */
+@media (max-aspect-ratio: 4/5) {
+  .client-preview-stack {
+    gap: 1rem;
+  }
+}
+
+/* 7. Standard Laptops & Desktops (1025px - 1535px, 16:9 / 16:10) */
+@media (min-width: 1025px) and (max-width: 1535px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+/* 8. Large Monitors, 4K & Ultrawide Displays (>= 1536px & >= 21:9 aspect ratios) */
+@media (min-width: 1536px) {
+  html {
+    font-size: 16.5px;
+  }
+}
+
+@media (min-aspect-ratio: 21/9) and (min-width: 1600px) {
+  .bg-cyber-grid {
+    background-size: 54px 54px;
+  }
+}
+
+/* 9. Touch Devices: prevent sticky hover lifts & ensure comfortable touch ergonomics */
+@media (hover: none) and (pointer: coarse) {
+  .glass-panel-hover:hover {
+    transform: none;
+    box-shadow: none;
+  }
+  button,
+  a[role="button"],
+  [role="tab"] {
+    min-height: 38px;
+  }
+}
+
+/* 10. Reduced Motion Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-pulse-slow,
+  .animate-scan-beam,
+  .animate-radar-spin,
+  .animate-float-drift,
+  .animate-float-drift-slow {
+    animation: none;
+  }
+  .glass-panel-hover:hover {
+    transform: none;
+  }
+}
+
+/* 11. Print Media Query */
+@media print {
+  canvas,
+  header,
+  #terminal {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+}
